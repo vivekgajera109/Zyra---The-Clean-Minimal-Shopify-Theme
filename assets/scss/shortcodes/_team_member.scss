@@ -1,0 +1,116 @@
+.la-member__inner{
+  overflow: hidden;
+}
+.la-member__image{
+  position: relative;
+  overflow: hidden;
+  img{
+    width: 100%;
+    @include single-transition();
+  }
+}
+
+.la-member{
+  .la-member__info-title{
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .la-member__info-role{
+    font-size: 14px;
+  }
+  .member-social{
+    font-size: 12px;
+  }
+}
+.la-members--style-1{
+  .la-member__image {
+    width: 170px;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 50%;
+    img{
+      -webkit-filter: grayscale(100%) opacity(80%);
+      filter: grayscale(100%) opacity(80%);
+    }
+  }
+  .la-member__inner{
+    &:hover{
+      .la-member__image {
+        img{
+          -webkit-filter: grayscale(0%) opacity(100%);
+          filter: grayscale(0%) opacity(100%);
+        }
+      }
+    }
+  }
+  .la-member__info{
+    margin-top: 30px;
+    text-align: center;
+  }
+  .la-member__info-title{
+    @extend %text-color-secondary;
+  }
+  .la-member__info-role{
+    @extend %three-font-family;
+  }
+  .member-social{
+    padding-top: 10px;
+  }
+}
+.la-members--style-2{
+  .la-member__info{
+    position: absolute;
+    bottom: -50px;
+    width: 100%;
+    left: 0;
+    padding: 20px 40px;
+    z-index: 0;
+    visibility: hidden;
+    opacity: 0;
+    @extend %text-color-secondary;
+    @include single-transition(all,0.4s);
+    &:before{
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .la-member__info-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .la-member__info-role{
+    float: left;
+    margin-bottom: 0;
+  }
+  .member-social{
+    float: right;
+    margin-top: 2px;
+    margin-right: -10px;
+    margin-left: -10px;
+  }
+  .la-member__image {
+    img{
+      -webkit-filter: grayscale(100%) opacity(80%);
+      filter: grayscale(100%) opacity(80%);
+    }
+  }
+  .la-member__inner{
+    &:hover{
+      .la-member__info{
+        bottom: 0;
+        opacity: 1;
+        visibility: visible;
+      }
+      .la-member__image {
+        img{
+          -webkit-filter: grayscale(0%) opacity(100%);
+          filter: grayscale(0%) opacity(100%);
+        }
+      }
+    }
+  }
+}

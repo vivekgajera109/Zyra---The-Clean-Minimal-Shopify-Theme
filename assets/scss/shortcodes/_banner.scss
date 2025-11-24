@@ -1,0 +1,394 @@
+.la-banner-box{
+  .box-inner{
+    position: relative;
+    overflow: hidden;
+  }
+  .banner--link-overlay{
+    visibility: inherit;
+    background-color: #232324;
+  }
+  .banner--info{
+    position: absolute;
+    max-width: 90%;
+    left: 5%;
+    transition: all .45s ease-out;
+    z-index: 2;
+    top: 50%;
+    @include translate2d(0,-50%);
+  }
+  .banner--btn{
+    display: none;
+    @include single-transition(all, .45s);
+  }
+  .b-title{
+    display: block;
+  }
+  .banner--image{
+    position: relative;
+    overflow: hidden;
+    div{
+      display: block;
+      width: 100%;
+      padding-bottom: 35%;
+      background: {
+        size: cover;
+        position: center;
+        repeat: no-repeat;
+      }
+      @include single-transition(transform, 1s);
+      @include scale(1.01);
+    }
+  }
+  &:hover{
+    .banner--image{
+      div{
+        @include scale(1.1);
+      }
+    }
+  }
+}
+
+.banner-type-1,
+.banner-type-1-1,
+.banner-type-2
+{
+  .banner--info {
+    bottom: 0;
+    width: 100%;
+    left: 0;
+    text-align: center;
+    color: #fff;
+    padding: 25px 20px;
+    max-width: 100%;
+    top: auto;
+    @include transform(none);
+    &:before{
+      content: "";
+      background-color: #232324;
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      z-index: -1;
+      opacity: 0.5;
+      @include single-transition();
+    }
+  }
+  &:hover {
+    .banner--info {
+      &:before {
+        opacity: 0.9;
+      }
+    }
+    .b-title{
+      color: inherit !important;
+    }
+  }
+}
+
+.banner-type-1{
+  &:hover{
+    .banner--info{
+      &:before{
+        @extend .la_background_gradient;
+      }
+    }
+  }
+}
+
+.banner-type-1-1{
+  .banner--info{
+    opacity: 0;
+    visibility: hidden;
+    bottom: -50px;
+    @include single-transition(all, .45s);
+    &:before{
+      opacity: 1 !important;
+      @extend .la_background_gradient;
+    }
+  }
+  &:hover{
+    .banner--info{
+      opacity: 1;
+      visibility: visible;
+      bottom: 0;
+    }
+  }
+}
+
+.banner-type-1,
+.banner-type-1-1,
+.banner-type-2,
+.banner-type-3,
+.banner-type-4{
+  .banner--btn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    display: block;
+  }
+}
+
+.banner-type-3{
+  .banner--info{
+    width: 100%;
+    text-align: center;
+  }
+}
+.banner-type-4{
+  .banner--info{
+    width: 100%;
+    text-align: center;
+  }
+  .b-title{
+    padding: 0.5em 2em;
+    position: relative;
+    display: inline-block;
+    color: #fff;
+    &:before{
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      border-width: 3px;
+      border-style: solid;
+      border-color: inherit;
+      opacity: 0.5;
+    }
+  }
+}
+.banner-type-5{
+  .banner--info{
+    left: 10%;
+  }
+  .b-title1{
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    font-size: 16px;
+    color: $secondary-color;
+  }
+  .b-title2{
+    font-size: 24px;
+    color: $three-color;
+  }
+  .banner--link-overlay{
+    opacity: 1;
+    background-color: transparent;
+    position: static;
+    @extend %text-color-secondary;
+    &:before{
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+    }
+    > span{
+      position: absolute;
+      bottom: -50px;
+      display: block !important;
+      width: 100%;
+      text-align: center;
+      padding: 25px 10px;
+      transition: all .5s ease;
+      visibility: hidden;
+      opacity: 0;
+      @extend .la_background_gradient;
+      span{
+        display: inline-block;
+        position: relative;
+        padding-right: 34px;
+        font-size: 12px;
+        line-height: 20px;
+        font-weight: 600;
+        &:before{
+          content: "";
+          border-top-width: 2px;
+          border-top-color: inherit;
+          border-top-style: solid;
+          position: absolute;
+          width: 10px;
+          right: 12px;
+          top: 9px;
+          transition: inherit;
+        }
+        &:after{
+          content: "";
+          width: 0;
+          height: 0;
+          position: absolute;
+          border-width: 6px 0 6px 7px;
+          border-style: solid;
+          border-color: transparent;
+          border-left-color: inherit;
+          right: 5px;
+          top: 4px;
+          transition: inherit;
+        }
+      }
+    }
+  }
+  &:hover{
+    .banner--link-overlay{
+      > span{
+        bottom: 0;
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+    @extend %text-color-primary;
+  }
+}
+
+.banner-type-6{
+  .banner--info{
+    top: 50%;
+    left: 10%;
+    bottom: auto;
+    width: 80%;
+    @include translate2d(0,-50%);
+  }
+  .b-title2{
+    width: 150px;
+    max-width: 100%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .banner--btn{
+    padding-right: 30px;
+    position: relative;
+    display: inline-block;
+    &:before {
+      content: "";
+      border-top-width: 2px;
+      border-top-color: inherit;
+      border-top-style: solid;
+      position: absolute;
+      width: 10px;
+      right: 12px;
+      top: 9px;
+      transition: inherit;
+    }
+    &:after {
+      content: "";
+      width: 0;
+      height: 0;
+      position: absolute;
+      border-width: 6px 0 6px 7px;
+      border-style: solid;
+      border-color: transparent;
+      border-left-color: inherit;
+      right: 5px;
+      top: 4px;
+      transition: inherit;
+    }
+    &:hover{
+      &:before{
+        right: 7px;
+      }
+      &:after{
+        right: 0;
+      }
+    }
+  }
+  &:hover{
+    .banner--btn{
+      &:before{
+        right: 7px;
+      }
+      &:after{
+        right: 0;
+      }
+    }
+  }
+}
+.banner-type-7{
+  .banner--info{
+    top: 50%;
+    left: 10%;
+  }
+  .banner--btn{
+    position: relative;
+    display: inline-block;
+    font-size: 13px;
+    padding: 15px 30px;
+    background: #232324;
+    margin-top: 10px;
+    color: #fff;
+    font-weight: bold;
+    &:hover{
+      background-color: $primary-color;
+    }
+  }
+}
+
+.banner-type-8{
+  .banner--info{
+    width: 90%;
+    text-align: center;
+  }
+}
+
+.banner-type-9{
+  .banner--info{
+    top: 50%;
+    left: 10%;
+  }
+}
+
+.banner-type-8,
+.banner-type-9{
+  .banner--link-overlay{
+    opacity: 0.1;
+  }
+  .banner--btn{
+    position: relative;
+    display: inline-block;
+    font-size: 14px;
+    padding: 15px 50px;
+    background: transparent;
+    margin-top: 10px;
+    color: #fff;
+    font-weight: bold;
+    &:before{
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      border: 3px solid;
+      opacity: 0.5;
+      @include single-transition();
+    }
+    &:hover{
+      background-color: $primary-color;
+      &:before{
+        border-color: transparent;
+      }
+    }
+  }
+}
+
+.la-banner-box.content-visible-when-hover{
+  .banner--info{
+    opacity: 0;
+    visibility: hidden;
+  }
+  &:hover{
+    .banner--info{
+      opacity: 1;
+      visibility: visible;
+    }
+    .banner--link-overlay{
+      opacity: 0.3;
+    }
+  }
+}
